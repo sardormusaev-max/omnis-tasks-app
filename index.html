@@ -7,21 +7,28 @@
 <title>OMNIS · Задачи</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
+@font-face{font-family:"Alumni Sans";font-weight:800;font-display:swap;src:url(fonts/alumni-sans-cyrillic-800-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Alumni Sans";font-weight:800;font-display:swap;src:url(fonts/alumni-sans-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Alumni Sans";font-weight:700;font-display:swap;src:url(fonts/alumni-sans-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Alumni Sans";font-weight:700;font-display:swap;src:url(fonts/alumni-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+/* фирменные цвета OMNIS (брендбук V1): Omnis Navy #193E75, Dark Blue #121F32, Steel Gray #8992A1, Gray Blue #B5C2D5 */
+:root{--navy:#193E75;--navy-d:#121F32;--steel:#8992A1;--grayblue:#B5C2D5;--brandfont:"Alumni Sans","Arial Narrow",sans-serif}
 :root{
   --bg:var(--tg-theme-bg-color,#fff);
   --bg2:var(--tg-theme-secondary-bg-color,#f1f2f6);
   --sec:var(--tg-theme-section-bg-color,var(--bg));
   --tx:var(--tg-theme-text-color,#111);
   --hint:var(--tg-theme-hint-color,#8a8f98);
-  --link:var(--tg-theme-link-color,#2a7ae2);
-  --btn:var(--tg-theme-button-color,#2a7ae2);
-  --btx:var(--tg-theme-button-text-color,#fff);
+  --link:var(--navy);
+  --btn:var(--navy);
+  --btx:#fff;
   --red:var(--tg-theme-destructive-text-color,#e5484d);
-  --acc:var(--tg-theme-accent-text-color,var(--link));
+  --acc:var(--navy);
   --sep:color-mix(in srgb,var(--hint) 22%,transparent);
   --green:#2fa84f;--amber:#d98a00;--violet:#7b5cd6;
   --r:14px;
 }
+html.dark{--btn:#3D6AAE;--link:#8FB0DC;--acc:#8FB0DC}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg2);color:var(--tx);font:15px/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 body{padding-bottom:calc(env(safe-area-inset-bottom) + 110px)}
@@ -30,14 +37,14 @@ textarea,input{font:inherit;color:var(--tx)}
 .hidden{display:none!important}
 header{position:sticky;top:0;z-index:5;background:var(--bg2);padding:10px 12px 8px}
 .top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.top h1{font-size:20px;margin:0;flex:1;font-weight:700;letter-spacing:-.2px}
+.top h1{font:800 28px/1 var(--brandfont);margin:0;flex:1;letter-spacing:.5px;text-transform:uppercase}
 .iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sec);color:var(--hint);font-size:17px}
 .tabs{display:flex;background:var(--sec);border-radius:11px;padding:3px;gap:3px}
-.tabs button{flex:1;padding:7px 4px;border-radius:9px;font-size:14px;color:var(--hint);font-weight:600;position:relative}
+.tabs button{flex:1;padding:6px 4px 5px;border-radius:9px;font:700 18px/1.1 var(--brandfont);letter-spacing:.6px;text-transform:uppercase;color:var(--hint);position:relative}
 .tabs button.on{background:var(--btn);color:var(--btx)}
 .tabs .cnt{font-size:11px;margin-left:4px;opacity:.85}
 main{padding:0 12px}
-.sec{margin:14px 0 6px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--hint);text-transform:uppercase;letter-spacing:.3px}
+.sec{margin:16px 0 6px;display:flex;align-items:center;gap:6px;font:700 17px/1.1 var(--brandfont);color:var(--hint);text-transform:uppercase;letter-spacing:.8px}
 .sec.red{color:var(--red)}
 .sec .n{font-weight:600;opacity:.8}
 .list{background:var(--sec);border-radius:var(--r);overflow:hidden}
@@ -60,7 +67,7 @@ main{padding:0 12px}
 /* team */
 .stats{display:flex;gap:8px;margin-top:12px}
 .stat{flex:1;background:var(--sec);border-radius:var(--r);padding:10px 12px}
-.stat b{display:block;font-size:22px}
+.stat b{display:block;font:800 34px/1 var(--brandfont)}
 .stat span{font-size:12px;color:var(--hint)}
 .stat.red b{color:var(--red)}
 .person .rt{-webkit-line-clamp:1}
@@ -103,7 +110,7 @@ main{padding:0 12px}
 .send{width:38px;height:38px;border-radius:50%;background:var(--btn);color:var(--btx);font-size:18px;flex:none}
 .send:disabled{opacity:.4}
 /* form */
-.fl{font-size:13px;color:var(--hint);font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin:16px 2px 6px}
+.fl{font:700 17px/1.1 var(--brandfont);color:var(--hint);text-transform:uppercase;letter-spacing:.8px;margin:18px 2px 6px}
 .in{width:100%;border:0;outline:0;border-radius:12px;padding:12px;background:var(--sec);resize:none;display:block}
 textarea.in{min-height:84px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -113,13 +120,13 @@ textarea.in{min-height:84px}
 .chip.off{opacity:.55}.chip.on.off{opacity:.85}
 .in+.in{margin-top:8px}
 .hintline{font-size:13px;color:var(--hint);margin:6px 2px 0}
-.big{display:block;width:100%;margin-top:20px;padding:14px;border-radius:12px;background:var(--btn);color:var(--btx);font-weight:700;font-size:16px}
+.big{display:block;width:100%;margin-top:20px;padding:12px 14px;border-radius:12px;background:var(--btn);color:var(--btx);font:800 22px/1.1 var(--brandfont);letter-spacing:.8px;text-transform:uppercase}
 .big:disabled{opacity:.5}
 /* sheet */
 .veil{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:20;display:flex;align-items:flex-end;animation:f .15s}
 .sheet{background:var(--bg2);width:100%;border-radius:18px 18px 0 0;padding:8px 14px calc(env(safe-area-inset-bottom) + 14px);max-height:88vh;overflow:auto;animation:u .2s}
 .grab{width:38px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 10px}
-.sheet h3{margin:4px 2px 4px;font-size:17px}
+.sheet h3{margin:4px 2px 6px;font:800 24px/1.1 var(--brandfont);letter-spacing:.5px;text-transform:uppercase}
 @keyframes f{from{opacity:0}}@keyframes u{from{transform:translateY(40px);opacity:.6}}
 .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:rgba(20,20,20,.9);color:#fff;padding:9px 14px;border-radius:12px;font-size:14px;z-index:30;max-width:90%;text-align:center}
 .loader{display:flex;justify-content:center;padding:40px}
@@ -132,7 +139,7 @@ a{color:var(--link);text-decoration:none}
 </head>
 <body>
 <header id="hdr">
-  <div class="top"><h1 id="htitle">Задачи</h1><button class="iconbtn" id="refresh" aria-label="Обновить">↻</button></div>
+  <div class="top"><h1 id="htitle">Задачи</h1><button class="iconbtn hidden" id="home" aria-label="На экран телефона" title="Добавить на экран телефона">📲</button><button class="iconbtn" id="refresh" aria-label="Обновить">↻</button></div>
   <div class="tabs" id="tabs"></div>
 </header>
 <main id="view"><div class="loader"><div class="spin"></div></div></main>
@@ -595,14 +602,28 @@ function renderCreate(params) {
   if (!f.title) setTimeout(() => ti.focus(), 300);
 }
 
+// ---------- ярлык на экране телефона (Telegram 8.0+) ----------
+function setupHomeScreen() {
+  const b = $("home");
+  if (!TG || !TG.isVersionAtLeast || !TG.isVersionAtLeast("8.0") || !TG.checkHomeScreenStatus) return;
+  try {
+    TG.checkHomeScreenStatus((st) => { if (st === "missed" || st === "unknown") b.classList.remove("hidden"); });
+    TG.onEvent("homeScreenAdded", () => { b.classList.add("hidden"); toast("Иконка добавлена на экран телефона"); });
+    b.addEventListener("click", () => { haptic(); try { TG.addToHomeScreen(); } catch {} });
+  } catch {}
+}
+
 // ---------- запуск ----------
 async function boot() {
   if (TG) {
     TG.ready(); TG.expand();
+    if (TG.colorScheme === "dark") document.documentElement.classList.add("dark");
+    TG.onEvent("themeChanged", () => document.documentElement.classList.toggle("dark", TG.colorScheme === "dark"));
     try { TG.setHeaderColor("secondary_bg_color"); TG.setBackgroundColor("secondary_bg_color"); } catch {}
     TG.BackButton.onClick(() => { haptic(); back(); });
   }
   $("refresh").addEventListener("click", () => { haptic(); S.cache = {}; render(); });
+  setupHomeScreen();
   $("fab").addEventListener("click", () => { haptic(); go("create", {}); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && cur().screen === "list") render(); });
   if (!TG || !TG.initData) {
